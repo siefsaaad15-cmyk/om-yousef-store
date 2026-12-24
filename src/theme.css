@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px; --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px; --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px; --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px; --text-4xl: 36px; --text-4xl--line-height: 42px;
+  --text-5xl: 48px; --text-5xl--line-height: 54px;
+}
+:root {
+  color-scheme: light;
+  --bg: #fff9ee; --surface: #ffffff; --text: #171410; --dim: #6f6555; --border: #eadfc8;
+  --accent: #f5b301; --on-accent: #171410; --gold: #c9962e; --charcoal: #141414; --radius: 16px;
+  --space-surface: var(--surface); --space-surface-alt: var(--surface); --space-muted: var(--dim);
+  --space-border: var(--border); --space-accent: var(--accent);
+}
+.dark {
+  color-scheme: dark;
+  --bg: #0b0b0b; --surface: #1a1a1a; --text: #fff6e3; --dim: #b8ab90; --border: #33302a;
+  --accent: #f5b301; --on-accent: #171410;
+}
+html { scroll-behavior: smooth; }
+body { font-family: "Cairo", system-ui, sans-serif; }
+.hazard { background: repeating-linear-gradient(-45deg, #f5b301 0 14px, #141414 14px 28px); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } html { scroll-behavior: auto; } }
+@layer base { button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.5rem; } }
+input, select, textarea { font-family: inherit; }
