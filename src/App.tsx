@@ -800,7 +800,7 @@ function AdminDeals({ d, refresh }: { d: AdminData; refresh: () => void }) {
 }
 function AdminOrders({ d, refresh }: { d: AdminData; refresh: () => void }) {
   const [q, setQ] = useState(""); const [filter, setFilter] = useState("");
-  const update = useMutation({ mutationFn: (a: { id: number; status: string; paymentStatus: string; assignedTo: string; staffNote: string }) => api.updateOrder(a as never), onSuccess: refresh });
+  const update = useMutation({ mutationFn: (a: { id: number; status: string; paymentStatus: string; assignedTo: string; staffNote: string }) => api.updateOrder({ adminToken: tok(), ...a } as never), onSuccess: refresh });
   const orders = d.orders.filter((o) => (!filter || o.status === filter) && (!q || o.orderNumber.includes(q.toUpperCase()) || o.customerName.includes(q) || o.phone.includes(q)));
   return <div>
     <div className="flex flex-wrap gap-3">
@@ -875,7 +875,7 @@ function AdminDiscounts({ d, refresh }: { d: AdminData; refresh: () => void }) {
 }
 function AdminStaff({ d, refresh }: { d: AdminData; refresh: () => void }) {
   const [name, setName] = useState(""); const [nameErr, setNameErr] = useState(""); const [role, setRole] = useState("مندوب مبيعات"); const [phone, setPhone] = useState("");
-  const save = useMutation({ mutationFn: (a: { id?: number; name: string; role: string; phone: string; active: boolean }) => api.saveStaff(a), onSuccess: () => { setName(""); setPhone(""); refresh(); } });
+  const save = useMutation({ mutationFn: (a: { id?: number; name: string; role: string; phone: string; active: boolean }) => api.saveStaff({ adminToken: tok(), ...a }), onSuccess: () => { setName(""); setPhone(""); refresh(); } });
   return <div>
     <form className="flex flex-wrap items-end gap-3 rounded-3xl bg-[var(--surface)] p-5 ring-1 ring-[var(--border)]" onSubmit={(e) => { e.preventDefault(); if (!name.trim()) { setNameErr("اكتب اسم الموظف"); return; } setNameErr(""); save.mutate({ name, role, phone, active: true }); }}>
       <label className="font-bold">الاسم<input {...FIELDS.saveStaff.name} aria-label="اسم الموظف" className={inputCls} value={name} onChange={(e) => setName(e.target.value)} /></label>
@@ -893,7 +893,7 @@ function AdminStaff({ d, refresh }: { d: AdminData; refresh: () => void }) {
 }
 function AdminSettings({ d, refresh }: { d: AdminData; refresh: () => void }) {
   const [f, setF] = useState(d.settings); const [msg, setMsg] = useState("");
-  const save = useMutation({ mutationFn: () => api.saveSettings(f), onSuccess: () => { setMsg("اتحفظت الإعدادات ✅"); refresh(); }, onError: () => setMsg("تعذّر الحفظ") });
+  const save = useMutation({ mutationFn: () => api.saveSettings({ adminToken: tok(), ...f }), onSuccess: () => { setMsg("اتحفظت الإعدادات ✅"); refresh(); }, onError: () => setMsg("تعذّر الحفظ") });
   const fields: [keyof typeof f, string][] = [["whatsapp", "رقم واتساب المبيعات"], ["vodafoneCash", "رقم فودافون كاش"], ["address", "عنوان المصنع"], ["shippingNote", "ملاحظة الشحن"], ["facebook", "رابط فيسبوك"], ["whatsappGroup", "رابط جروب واتساب"], ["telegram", "رابط تيليجرام"], ["mapsUrl", "رابط الخريطة"]];
   return <form className="grid gap-3 rounded-3xl bg-[var(--surface)] p-5 ring-1 ring-[var(--border)] md:grid-cols-2" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
     {fields.map(([k, l]) => <label key={k} className="font-bold">{l}<input aria-label={l} className={inputCls} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} /></label>)}
